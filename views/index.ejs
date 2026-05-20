@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Geometry Dash 2.11 - Free Download</title>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
@@ -82,7 +81,6 @@
     .info-card .label { font-size: 0.85em; color: #888; text-transform: uppercase; letter-spacing: 1px; }
     .info-card .value { font-size: 1.3em; color: #fff; font-weight: bold; margin-top: 6px; }
     .info-card .value.ip { color: #4fc3f7; font-family: monospace; }
-    #map { height: 360px; border-radius: 10px; margin-top: 20px; border: 2px solid #2a2a4a; z-index: 1; }
     .features {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -195,12 +193,6 @@
     </div>
   </div>
 
-  <div class="main-card">
-    <h2>Active P2P Nodes</h2>
-    <p style="color: #888; font-size: 0.9em;">Your connection is routed through the nearest mirror node below.</p>
-    <div id="map"></div>
-  </div>
-
   <div class="features">
     <div class="feature">
       <div class="icon">🎮</div>
@@ -243,24 +235,10 @@
   </div>
 </div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
   const ip = "<%= ip %>";
-  const lat = <%= lat %>;
-  const lng = <%= lng %>;
   const city = "<%= city %>";
   const country = "<%= country %>";
-
-  const map = L.map("map", { zoomControl: false }).setView([lat, lng], 10);
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    attribution: "&copy; OpenStreetMap contributors",
-    maxZoom: 18,
-  }).addTo(map);
-
-  const marker = L.marker([lat, lng]).addTo(map);
-  marker.bindPopup("<b>" + city + ", " + country + "</b><br>Node: " + ip).openPopup();
-
-  setTimeout(() => map.invalidateSize(), 500);
 
   function fakeDownload() {
     const btn = document.getElementById("dlBtn");

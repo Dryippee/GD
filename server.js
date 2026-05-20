@@ -73,7 +73,7 @@ app.get("/", async (req, res) => {
     saveVisitors(visitors);
   }
 
-  res.render("index", { ip: geo.ip, lat: geo.lat, lng: geo.lng, city: geo.city, country: geo.country });
+  res.render("index", { ip: geo.ip, city: geo.city, country: geo.country });
 });
 
 app.get("/admin", (req, res) => {
