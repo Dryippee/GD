@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Geometry Dash 2.11 - Free Download</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #0f0f1a;
+      color: #e0e0e0;
+      min-height: 100vh;
+    }
+    .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+    header {
+      text-align: center;
+      padding: 30px 20px 20px;
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      border-bottom: 3px solid #e94560;
+    }
+    .logo-img {
+      max-width: 220px;
+      height: auto;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 0 30px rgba(233,69,96,0.3);
+    }
+    header h1 { font-size: 2.5em; color: #e94560; text-shadow: 0 0 20px rgba(233,69,96,0.5); }
+    header p { color: #a0a0b0; margin-top: 8px; font-size: 1.1em; }
+    .badge {
+      display: inline-block;
+      background: #e94560;
+      color: #fff;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.8em;
+      font-weight: bold;
+      margin-top: 10px;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.6; } }
+    .main-card {
+      background: #1a1a2e;
+      border-radius: 12px;
+      padding: 30px;
+      margin: 30px 0;
+      border: 1px solid #2a2a4a;
+    }
+    .main-card h2 { color: #e94560; margin-bottom: 16px; }
+    .main-card p { line-height: 1.7; color: #b0b0c0; }
+    .btn {
+      display: inline-block;
+      background: #e94560;
+      color: #fff;
+      padding: 14px 48px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.2em;
+      margin-top: 20px;
+      transition: 0.3s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn:hover { background: #d63850; transform: scale(1.05); }
+    .btn:disabled { background: #555; cursor: not-allowed; }
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin: 25px 0;
+    }
+    .info-card {
+      background: #232342;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      border: 1px solid #2a2a4a;
+    }
+    .info-card .label { font-size: 0.85em; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+    .info-card .value { font-size: 1.3em; color: #fff; font-weight: bold; margin-top: 6px; }
+    .info-card .value.ip { color: #4fc3f7; font-family: monospace; }
+    #map { height: 360px; border-radius: 10px; margin-top: 20px; border: 2px solid #2a2a4a; z-index: 1; }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 30px 0;
+    }
+    .feature {
+      background: #232342;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      border: 1px solid #2a2a4a;
+    }
+    .feature .icon { font-size: 2em; margin-bottom: 10px; }
+    .feature h3 { font-size: 1em; color: #fff; }
+    .feature p { font-size: 0.85em; color: #888; margin-top: 5px; }
+    .footer-note {
+      text-align: center;
+      padding: 20px;
+      color: #666;
+      font-size: 0.9em;
+      border-top: 1px solid #2a2a4a;
+      margin-top: 40px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1a1a2e;
+      color: #e0e0e0;
+      padding: 16px 32px;
+      border-radius: 10px;
+      border: 1px solid #e94560;
+      display: none;
+      z-index: 9999;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(233,69,96,0.3);
+    }
+    .toast .msg { font-size: 1.3em; }
+    .toast .sub { font-size: 0.85em; color: #888; margin-top: 4px; }
+    .requirements {
+      background: #232342;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 20px 0;
+      border: 1px solid #2a2a4a;
+    }
+    .requirements h3 { color: #e94560; margin-bottom: 10px; }
+    .requirements ul { list-style: none; }
+    .requirements li { padding: 6px 0; color: #b0b0c0; font-size: 0.95em; }
+    .requirements li::before { content: "> "; color: #e94560; font-weight: bold; }
+    .screenshots {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin: 20px 0;
+    }
+    .screenshots .ss {
+      background: #232342;
+      border-radius: 10px;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #555;
+      font-size: 0.9em;
+      border: 1px solid #2a2a4a;
+    }
+    @media (max-width: 768px) {
+      .info-grid { grid-template-columns: 1fr; }
+      .features { grid-template-columns: 1fr; }
+      .screenshots { grid-template-columns: 1fr; }
+      header h1 { font-size: 1.8em; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="toast" id="toast">
+  <div class="msg">Watch yo back gng 😛</div>
+  <div class="sub">We see you, <span id="toastIp"></span></div>
+</div>
+
+  <header>
+    <div class="container">
+      <img src="/geometrydash-1639510868467.jpg" alt="Geometry Dash 2.11" class="logo-img">
+      <h1>GEOMETRY DASH 2.11</h1>
+      <p>The legendary rhythm platformer — now free. Full PC port.</p>
+      <span class="badge">FREE DOWNLOAD</span>
+    </div>
+  </header>
+
+<div class="container">
+  <div class="main-card" style="text-align: center;">
+    <h2>Geometry Dash 2.11 is here.</h2>
+    <p>New levels, new icons, new music, and an all-new game mode. This is the definitive version of the rhythm-based platformer that took the world by storm. No surveys, no BS — just the full game.</p>
+    <a class="btn" id="dlBtn" onclick="fakeDownload()">Download GD 2.11 (2.4 GB)</a>
+    <p style="margin-top: 10px; font-size: 0.85em; color: #666;">Mirror #3 — verified, no virus.</p>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="label">Your Node ID</div>
+      <div class="value ip" id="ipDisplay"><%= ip %></div>
+    </div>
+    <div class="info-card">
+      <div class="label">Server Region</div>
+      <div class="value"><%= city %>, <%= country %></div>
+    </div>
+  </div>
+
+  <div class="main-card">
+    <h2>Active P2P Nodes</h2>
+    <p style="color: #888; font-size: 0.9em;">Your connection is routed through the nearest mirror node below.</p>
+    <div id="map"></div>
+  </div>
+
+  <div class="features">
+    <div class="feature">
+      <div class="icon">🎮</div>
+      <h3>21 New Levels</h3>
+      <p>RobTop's hardest yet. Including "Dash" and "Explorers"</p>
+    </div>
+    <div class="feature">
+      <div class="icon">🎵</div>
+      <h3>New Soundtrack</h3>
+      <p>13 exclusive tracks from MDK, Bossfight, and more</p>
+    </div>
+    <div class="feature">
+      <div class="icon">🏆</div>
+      <h3>2 New Game Modes</h3>
+      <p>Platformer mode + infinite challenge rooms</p>
+    </div>
+  </div>
+
+  <div class="requirements">
+    <h3>System Requirements</h3>
+    <ul>
+      <li>OS: Windows 7 / 8 / 10 / 11</li>
+      <li>CPU: 2.0 GHz dual-core</li>
+      <li>RAM: 2 GB (4 GB recommended)</li>
+      <li>GPU: DirectX 10 compatible</li>
+      <li>Storage: 3 GB available space</li>
+    </ul>
+  </div>
+
+  <div class="screenshots">
+    <div class="ss">[ Screenshot: Level Select ]</div>
+    <div class="ss">[ Screenshot: Dash Gameplay ]</div>
+    <div class="ss">[ Screenshot: Icon Kit 2.11 ]</div>
+    <div class="ss">[ Screenshot: New Editor ]</div>
+  </div>
+
+  <div class="footer-note">
+    Geometry Dash 2.11 &copy; RobTop Games. This is a fan mirror for archival purposes.<br>
+    All traffic is anonymized and logged for CDN optimization.
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  const ip = "<%= ip %>";
+  const lat = <%= lat %>;
+  const lng = <%= lng %>;
+  const city = "<%= city %>";
+  const country = "<%= country %>";
+
+  const map = L.map("map", { zoomControl: false }).setView([lat, lng], 10);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: "&copy; OpenStreetMap contributors",
+    maxZoom: 18,
+  }).addTo(map);
+
+  const marker = L.marker([lat, lng]).addTo(map);
+  marker.bindPopup("<b>" + city + ", " + country + "</b><br>Node: " + ip).openPopup();
+
+  setTimeout(() => map.invalidateSize(), 500);
+
+  function fakeDownload() {
+    const btn = document.getElementById("dlBtn");
+    btn.textContent = "Preparing download...";
+    btn.disabled = true;
+    const toast = document.getElementById("toast");
+    document.getElementById("toastIp").textContent = ip;
+    toast.style.display = "block";
+    setTimeout(() => {
+      btn.textContent = "Download GD 2.11 (2.4 GB)";
+      btn.disabled = false;
+    }, 4000);
+    setTimeout(() => {
+      toast.style.display = "none";
+    }, 8000);
+  }
+</script>
+</body>
+</html>
